@@ -14,58 +14,57 @@ it will only compile without modification on Linux (Debian 10), but as with
 earlier  versions of the intention is to be able to compile the code on VMS
 running on either VAX or Alpha processors, and Tru64 Unix running on Alpha.
 
-##### HP 35  - Working
+## Status
 
-##### HP 80  - Working
+* HP 35  - Working
 
-##### HP 45  - Working
+* HP 80  - Working
 
-##### HP 70  - Working
+* HP 45  - Working
 
-##### HP 10  - Working
+* HP 70  - Working
 
-##### HP 21  - Working
+* HP 10  - Working
 
-##### HP 22  - Working
+* HP 21  - Working
 
-##### HP 25  - Working
+* HP 22  - Working
 
-##### HP 25C - Working
+* HP 25  - Working
 
-##### HP 27  - Working
+* HP 25C - Working
 
-##### HP 29C - Working
+* HP 27  - Working
 
-##### HP 31E - Working
+* HP 29C - Working
 
-##### HP 32E - Working
+* HP 31E - Working
 
-##### HP 33E - Working
+* HP 32E - Working
 
-##### HP 33C - Working
+* HP 33E - Working
 
-##### HP 34C - Working
+* HP 33C - Working
 
-##### HP 37E - Completed
-* Fails self test.
+* HP 34C - Working
 
-##### HP 38E - Working
+* HP 37E - Completed - Fails self test.
 
-##### HP 38C - Working
+* HP 38E - Working
 
-##### HP 67  - Working
-* Cannot read or write to magnetic cards.
-* Has continuous memory.
+* HP 38C - Working
 
-##### HP 10C - Working
+* HP 67  - Working - Cannot read or write to magnetic cards
 
-##### HP 11C - Working 
+* HP 10C - Working
 
-##### HP 12C - Working 
+* HP 11C - Working 
 
-##### HP 15C - Working 
+* HP 12C - Working 
 
-##### HP 16C - Working 
+* HP 15C - Working 
+
+* HP 16C - Working 
 
 
 ### Compiling
