@@ -118,6 +118,9 @@ Attempting to compile using a later version of 'gcc' will result in several
 warning  messages being generated due to the the use of 'ftime()' which has
 been deprecated.
 
+HP22 - The examples in the owners handbook on pages 65, 66 and 76 only work
+if END is selected.
+
 Need  to sort out colour mapping to allow program to run on a display  with
 less than 24 -bit colour - may get round to this be one day...
 
