@@ -4,7 +4,7 @@
 
 ![HP27](https://github.com/mike632t/x11-calc/raw/unstable/img/x11-calc-27.png) ![HP29](https://github.com/mike632t/x11-calc/raw/unstable/img/x11-calc-29.png)
 
-![HP31](https://github.com/mike632t/x11-calc/raw/master/img/x11-calc-31.png) ![HP32](https://github.com/mike632t/x11-calc/raw/master/img/x11-calc-32.png) ![HP33](https://github.com/mike632t/x11-calc/raw/master/img/x11-calc-33.png)
+![HP31](https://github.com/mike632t/x11-calc/raw/unstable/img/x11-calc-31.png) ![HP32](https://github.com/mike632t/x11-calc/raw/unstable/img/x11-calc-32.png) ![HP33](https://github.com/mike632t/x11-calc/raw/unstable/img/x11-calc-33.png)
 
 Written in C using X11.
 
