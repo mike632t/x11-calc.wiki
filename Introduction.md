@@ -14,7 +14,7 @@ it will only compile without modification on Linux (Debian 10), but as with
 earlier  versions of the intention is to be able to compile the code on VMS
 running on either VAX or Alpha processors, and Tru64 Unix running on Alpha.
 
-## Status
+### Status
 
 * HP 35  - Working
 
