@@ -6,65 +6,52 @@
 
 ![HP31](https://github.com/mike632t/x11-calc/raw/unstable/img/x11-calc-31.png) ![HP32](https://github.com/mike632t/x11-calc/raw/unstable/img/x11-calc-32.png) ![HP33](https://github.com/mike632t/x11-calc/raw/unstable/img/x11-calc-33.png)
 
+More [screenshots](./img/)
+
 Written in C using X11.
 
+Simulators  for the HP 35, HP 80, HP 45, HP 70, HP 10, HP 21, HP 22,  HP25,
+HP 25C,  HP 27,  HP 29C,  HP 31E, HP 32E, HP 33E, HP 33C,  HP 34C,  HP 37E,
+HP 38C,  HP 38E, HP 67, HP 10C, HP 11C, HP 12C, HP 15 C, and HP 16C.
+
 Use  of any language extensions or non standard language features has  been
-avoided in order to try to make the code as portable as possible. Currently
-it will only compile without modification on Linux (Debian 10), but as with
-earlier  versions of the intention is to be able to compile the code on VMS
-running on either VAX or Alpha processors, and Tru64 Unix running on Alpha.
+avoided in order to try to make the code as portable as possible.
 
-### Status
+The  aim  is to have the same source code compile without  modification  on
+Linux, VAX/VMS, and Tru64 Unix.
 
-* HP 35  - Working
+Unlike all the other simulators the ROM images for the HP10C, HP11C, HP12C,
+HP15C, HP16C are not defined in the the source code and must be loaded from
+a separate ROM file.
 
-* HP 80  - Working
+### Latest News
 
-* HP 45  - Working
+14 Oct 23
+   - Updated build instructions.
+   - Uses a simpler display on ARM (excluding Apple).
 
-* HP 70  - Working
+22 Sep 23
+   - Added ability to build using make on MacOS.
 
-* HP 10  - Working
+03 Jun 23
+   - Fixed keyboard on linux.
+   - Fixed make file.
 
-* HP 21  - Working
+01 May 23
+   - Fixed ordering of compiler options (affecting recent versions of gcc).
 
-* HP 22  - Working
+23 Mar 23
+   - Set compiler specific flags for gcc.
 
-* HP 25  - Working
+21 Dec 22
+   - HP10 now prints to the console.
 
-* HP 25C - Working
-
-* HP 27  - Working
-
-* HP 29C - Working
-
-* HP 31E - Working
-
-* HP 32E - Working
-
-* HP 33E - Working
-
-* HP 33C - Working
-
-* HP 34C - Working
-
-* HP 37E - Completed - Fails self test.
-
-* HP 38E - Working
-
-* HP 38C - Working
-
-* HP 67  - Working - Cannot read or write to magnetic cards
-
-* HP 10C - Working
-
-* HP 11C - Working 
-
-* HP 12C - Working 
-
-* HP 15C - Working 
-
-* HP 16C - Working 
+11 Dec 22
+   - Added HP25, HP33E and HP38E models.
+   - Renamed HP33 to HP33C, HP34 to HP34C, HP37 to HP37E, HP38 to HP38C.
+   - Renamed HP25 to HP25C, HP29 to HP29C, HP31 to HP31E, HP32 to HP32E.
+   - Renamed HP11 to HP11C, HP12 to HP12C, HP15 to HP15C, HP16 to HP16C.
+   - Renamed HP10 to HP10C and added HP10.
 
 
 ### Compiling
@@ -72,75 +59,225 @@ running on either VAX or Alpha processors, and Tru64 Unix running on Alpha.
 To  build the simulator on Linux check that you have all the  prerequisites
 installed  then  download the source code from github and unzip it  (a  new
 folder  will  be created to automatically).  Then change directory  to  the
-folder  containing the source code and run 'make hpnn', where nn  is  a
-valid model number (21, 22, or 25 etc).
+new  folder run 'make all' build all the simulators.
 
 e.g:
+```
+$ wget https://github.com/mike632t/x11-calc/archive/refs/heads/stable.zip
+$ unzip stable.zip
+$ cd x11-calc-stable
+$ make all
 
-    $ wget https://github.com/mike632t/x11-calc/archive/refs/heads/master.zip
-    $ unzip master.zip
-    $ cd x11-calc-master/src
-    $ make hp25
-    
-    $ ../bin/x11-calc-25
-    x11-calc-25: Version 0.2 [Commit ID: d3e8e4b] 14 Oct 21 00:15:42 (Build: 0058)
-    ROM Size : 2048 words 
+$ ./bin/x11-calc-29
+x11-calc-29: Version 0.4 [Commit ID: 81c55be] 16 Oct 21 21:15:00 (Build: 0067)
+ROM Size : 4096 words
+```
+If more than one C compiler is installed or if gcc is not available you can
+specify which one to use from the command line.
+```
+$ make CC=clang VERBOSE=1 all
 
-### Keyboard Shortcuts
+$ make CC=tcc VERBOSE=1 all
+```
 
-The following keyboard shortcuts should work:
+### Tested
 
-'0' - '9', '+'. '-'. '*'. '/' and 'Enter' should do what you expect them to
-(when using numeric key pad you need to use numlock as usual).
+- Debian 12 (Bookworm), clang 14.0.6, x64 + arm64
 
-'Esc' is 'Clx', 'c' is CHS, 'e' is 'EEX' and on programmable models 'Space'
-corresponds to 'SST'. 
+- Debian 12 (Bookworm), tcc 0.9.27, x64 + arm64
 
-'f' and where applicable 'g' and 'h' correspond to the function keys.
+- Debian 12 (Bookworm), gcc 12.2.0, x64 + arm64
 
-'Ctrl-Z' Quits, and 'Ctrl-C' does a reset.
+- Debian 11 (Bullseye), clang 11.0.1-2, x64
 
-### Debugging
+- Debian 11 (Bullseye), gcc 10.2.1, x64
 
-You  can  start the simulation in trace mode using '-t', or in single  step 
-mode using '-s', and set a breakpoint using '-b <octal address>'.
+- Debian 11 (Bullseye), tcc 0.9.27, x64
 
-'Ctrl-T'  also toggles trace mode when running, 'Ctrl-S' executes the  next
-instruction, 'Ctrl-Q' resumes execution, and 'Ctrl-R' displays the contents
-of the CPU registers .  
+- Debian 10 (Buster), gcc 8.3.0, x64 + arm
 
-When in trace mode a jump to the same instruction produces no output.
+- Debian 10 (Buster), clang 7.0.1, x64
 
-### Known Issues
+- Debian 9 (Stretch), gcc 6.3.0, arm
 
-Attempting to compile using a later version of 'gcc' will result in several
-warning  messages being generated due to the the use of 'ftime()' which has
-been deprecated.
+- Debian 5 (Lenny), gcc 4.2.4, alpha
 
-HP22 - The examples in the owners handbook on pages 65, 66 and 76 only work
-if END is selected.
+- Fedora 34, gcc 11.2.1, x64
 
-Need  to sort out colour mapping to allow program to run on a display  with
-less than 24 -bit colour - may get round to this be one day...
+- Gentoo, gcc 11.2.0, x64
 
-The  X11 implementation on the Raspberry Pi 4 is just too slow to draw  the
-display without it flickering (but it works well on the Jetson Nano, and an
-old Intel Atom based netbook). I suspect that rewriting the display code to
-use  a custom font or a fixed size bitmap for each digit instead of drawing
-each segment individually might speed things up. 
+- MacOS 10 (Catalina), clang 12.0.0, x64
+
+- MacOS 13.4.1 (Venture), clang 14.0.3, arm64
+
+- SUSE 15.4, clang 13. 0.1, x64
+
+- SUSE 15.4, gcc 7.5.0, x64
+
+- Ubuntu 20.04, gcc 9.4.0, x64
+
+- Ubuntu 20.04, clang 10.0.0, x64
+
+- Ubuntu 20.04, tcc 0.9.27, x64
+
+- VAX/VMS 5.4-3, VAXC 3.2, VAX (simh)
+
 
 ### Prerequisites
 
 The following packages are required to build and/or run the simulator.
 
-- Debian : gcc, make, libx11-dev, libc6-dev, xfonts-base
-
-- Ubuntu : gcc, make, libx11-dev, libc6-dev, xfonts-base
+- Debian : gcc | clang | tcc, make, libx11-dev, libc6-dev, xfonts-base
 
 - Fedora : gcc, make, libx11-dev, libc6-dev, xorg-x11-xfonts-base
 
 - Gentoo : gcc, make, libx11-dev, libc6-dev, font-misc-misc
 
-- Arch   : gcc, make, libx11-dev, libc6-dev, xorg-fonts-misc ?
+- MacOS  : clang, make, [xquartz](https://www.xquartz.org/)
 
-- Alpine : gcc, make, libx11-dev, libc6-dev, font-misc-misc ?
+- SUSE   : gcc | clang, make, libX11-devel
+
+- Ubuntu : gcc, make, libx11-dev, libc6-dev, xfonts-base
+
+
+### Keyboard Shortcuts
+
+The following keyboard shortcuts should work on Linux:
+
+'0' - '9', '+'. '-'. '*'. '/' and 'Enter' should do what you expect them to
+(when using numeric key pad you need to use numlock as usual).
+
+'f' and where applicable 'g' and 'h' correspond to the shift keys.
+
+'Esc' or 'Backspace' corresponds to 'Clx', 'c' to CHS, 'e' to 'EEX', and on
+financial models 'n' and 'i' correspond to 'n' and 'i' if not shifted.
+
+On programmable models 'A' - 'E' correspond to the function keys where they
+exist and 'Space' maps to 'SST' if not shifted.
+
+'Ctrl-Z'  Quits,  and  'Ctrl-C' does a reset.  For models  with  continuous
+memory 'Ctrl-Z' saves the current register contents, and 'Ctrl-C'  restores
+them to the original saved state.
+
+
+### Loading and saving
+
+For  models with continuous memory the contents of program memory and  data
+registers are saved in a hidden file in the users' HOME directory when  the
+program  exits  or the calculator is switched off, and restored  from  this
+hidden file when the simulator is loaded or reset using 'Ctrl-C'
+```
+~/.x11-calc-nn.dat
+```
+When  starting the simulator the name of the data file used to restore  the
+saved state can be specified on the command line allowing previously  saved
+copies of programs to be loaded automatically when the simulator starts  or
+the  simulator is reset using 'Ctrl-C'.  However, any changes will be
+saved in the hidden data file.
+
+
+### Exiting
+
+Clicking  on the On/Off switch will turn the simulator on and off,  but  if
+you hold down the off switch down for two seconds the program will exit.
+
+
+### Debugging
+
+You  can  start the simulation in trace mode using '-t', or in single  step
+mode using '-s', and set a breakpoint using '-b &lt;octal address&gt;'.
+
+'Ctrl-T'  also toggles trace mode when running, 'Ctrl-S' executes the  next
+instruction, 'Ctrl-Q' resumes execution, and 'Ctrl-R' displays the contents
+of the CPU registers.
+
+When in trace mode a jump to the same instruction produces no output.
+
+
+### ROM Images
+
+No ROM images are included for the HP10C, HP11C, HP12C, HP15C, and HP16C.
+
+The '-r <filename>' command line option provides the ability to use the ROM
+contents held in an separate file.
+
+For the HP10C, HP11C, HP12C, HP15C, and HP16C the ROM comprised of pairs of
+hexadecimal values as address:opcode.
+```
+0000:107
+0001:04e
+0002:270
+0003:238
+0004:2ee
+0005:13f
+```
+Other models include the ROM as part of the program, but you can specify an
+alternate ROM comprising of pairs of octal values.
+```
+00000:00255
+00001:01420
+00002:00451
+00003:01456
+00004:01746
+00005:00472
+```
+This allows you to use your own ROM images with any of the simulators.
+
+
+### Known Issues
+
+* Keyboard shortcuts only work on Linux.
+* A 24 bit colour display is required.
+
+##### HP 37E
+
+* Fails self test.
+
+##### HP 67
+
+* Cannot read or write to magnetic cards.
+* Has continuous memory.
+
+### Raspberry Pi Specific Issues
+
+* The code uses a simplified display on Arm based systems (except Apple) to
+avoid the display refresh issues seen on the Raspberry Pi if either FKMS or
+KMS overlays are enabled. (Note- Do not disable KMS on the latest Raspberry
+Pi OS release).
+* The window manager on recent Raspberry Pi OS releases doesn't disable the
+ability  to resize or maximize a window if the maximum and  minimum  window
+sizes are the same. The application will resize the window automatically it
+the  user attempts to change the size but if it is maximized then the title
+bar will be hidden (by the window manager) until the window is unmaximized.
+
+### VMS Specific Issues
+
+* Colour palette assumes a black and white display (if your system has 24-bit
+colour you can modify the definition of COLOUR_DEPTH in x11-calc.h to build
+the simulators with support for colour display).
+* Not all text is visible due to the limited colour palette and the DEC fonts
+are missing some characters (for example the Pi symbol).
+
+
+### Problem Reports
+
+If you find problems or have suggestions relating to these simulators, then
+please create a new [issue](https://github.com/mike632t/x11-calc/issues).
+
+Your problem report should contain:
+
+- Architecture (and VM host if applicable);
+
+- Operating System and version;
+
+- Desktop Environment and version;
+
+- Window Manager and version;
+
+- Compiler and version used;
+
+- Commit ID;
+
+- A description of the problem.
+
+Thank you.
